@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光點華山場次行事曆訂閱</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --muted: #636366;
+      --border: #e5e5ea;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --code-bg: #f2f2f7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --card: #1c1c1e;
+        --text: #f2f2f7;
+        --muted: #a1a1aa;
+        --border: #2c2c2e;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --code-bg: #2c2c2e;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: var(--code-bg);
+    }
+
+    .copy-status {
+      min-height: 1.4em;
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>光點華山場次行事曆</h1>
+    <p class="subtitle">收錄光點華山電影館 1 廳與 2 廳所有已公布日期與場次，每日 08:30、18:30 自動更新。</p>
+
+    <section class="card">
+      <h2>快速訂閱</h2>
+      <a class="btn-primary" href="webcal://9froom.github.io/spot-huashan-ics/spot-huashan.ics">一鍵訂閱行事曆（webcal）</a>
+      <div class="url-row">
+        <input
+          id="ics-url"
+          class="url-input"
+          type="text"
+          readonly
+          value="https://9froom.github.io/spot-huashan-ics/spot-huashan.ics"
+          aria-label="ICS 訂閱網址"
+        >
+        <button id="copy-btn" class="btn-copy" type="button">複製網址</button>
+      </div>
+      <p id="copy-status" class="copy-status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>iPhone / iPad 訂閱方式</h2>
+      <ol>
+        <li>點擊上方「一鍵訂閱行事曆」，依系統提示加入訂閱即可。</li>
+        <li>若按鈕未自動開啟，請先點「複製網址」，再到「設定」→「行事曆」→「行事曆帳號」→「加入帳號」→「其他」→「加入已訂閱的行事曆」，貼上網址並儲存。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Mac 訂閱方式</h2>
+      <ol>
+        <li>點擊上方「一鍵訂閱行事曆」，或開啟「行事曆」App。</li>
+        <li>從選單列選擇「檔案」→「新增行事曆訂閱」，貼上上方網址並選擇自動重新整理頻率。</li>
+      </ol>
+    </section>
+
+    <footer>
+      場次資料來源：<a href="https://www.spot-hs.org.tw/movie/schedule.html" target="_blank" rel="noopener noreferrer">光點華山電影館官網</a>，實際場次以現場公告為準。
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var input = document.getElementById("ics-url");
+      var button = document.getElementById("copy-btn");
+      var status = document.getElementById("copy-status");
+      var url = input.value;
+
+      function setStatus(message) {
+        status.textContent = message;
+        window.setTimeout(function () {
+          if (status.textContent === message) {
+            status.textContent = "";
+          }
+        }, 2500);
+      }
+
+      function fallbackCopy() {
+        input.focus();
+        input.select();
+        input.setSelectionRange(0, url.length);
+        try {
+          var ok = document.execCommand("copy");
+          setStatus(ok ? "已複製訂閱網址" : "請手動長按網址複製");
+        } catch (err) {
+          setStatus("請手動長按網址複製");
+        }
+      }
+
+      button.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(
+            function () {
+              setStatus("已複製訂閱網址");
+            },
+            function () {
+              fallbackCopy();
+            }
+          );
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      input.addEventListener("click", function () {
+        input.select();
+      });
+    })();
+  </script>
+</body>
+</html>

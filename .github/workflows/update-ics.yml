@@ -1,0 +1,43 @@
+name: Update Spot Huashan ICS
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+    - cron: "30 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ics
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate ICS
+        run: python3 update.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- docs/spot-huashan.ics || [ -n "$(git status --porcelain -- docs/spot-huashan.ics)" ]; then
+            git add docs/spot-huashan.ics
+            git commit -m "chore: update spot-huashan.ics"
+            git push origin HEAD:main
+          else
+            echo "No changes to docs/spot-huashan.ics"
+          fi
