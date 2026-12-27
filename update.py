@@ -24,7 +24,6 @@ USER_AGENT = (
 )
 FETCH_TIMEOUT = 30
 DEFAULT_DURATION_MIN = 120
-LOCATION = "光點華山電影館"
 TZID = "Asia/Taipei"
 
 DATE_ID_RE = re.compile(r"^\d{8}$")
@@ -351,7 +350,7 @@ def generate_ics(screenings: List[Screening], dtstamp: str) -> str:
                 f"DTSTART;TZID={TZID}:{s.start_dt.strftime('%Y%m%dT%H%M%S')}",
                 f"DTEND;TZID={TZID}:{s.end_dt.strftime('%Y%m%dT%H%M%S')}",
                 f"SUMMARY:{escape_ics_text(summary)}",
-                f"LOCATION:{escape_ics_text(LOCATION)}",
+                f"URL:{SCHEDULE_URL}",
                 f"DESCRIPTION:{escape_ics_text(description)}",
                 "TRANSP:TRANSPARENT",
                 "END:VEVENT",
